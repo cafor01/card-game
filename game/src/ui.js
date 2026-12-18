@@ -108,7 +108,8 @@ export function foeHtml(enemy, index) {
   const tierLabel = enemy.tier === 'minion' ? 'MINION' : enemy.tier.toUpperCase();
   const intents = enemy.plan.map((id) => intentHtml(id, moveOf(enemy, id))).join('');
   const dead = enemy.hp <= 0 ? ' foe-dead' : '';
-  return `<div class="foe ${tierClass}${dead}" data-idx="${index}" data-uid="${enemy.uid}">
+  const boss = enemy.tier === 'boss' ? ' foe-boss' : '';
+  return `<div class="foe ${tierClass}${dead}${boss}" data-idx="${index}" data-uid="${enemy.uid}">
     <div class="foe-top">
       <div class="foe-art">${auraSvg(enemy.tier === 'boss' ? '#ff5a3c' : '#ff8a3a')}${monsterSvg(enemy.art, enemy.phase)}</div>
       <div class="foe-meta">

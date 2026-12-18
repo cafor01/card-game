@@ -80,6 +80,51 @@ function battleShot() {
   };
 }
 
+/** A second battle pose: the Hollow King alone, to show the boss's size and pressure. */
+function bossShot() {
+  const run = demoRun(99, 5, 26, ['ember_heart', 'bloodstone', 'lucky_coin'], DECK);
+  run.turnCount = 48;
+  const combat = new Combat({
+    player: { hp: 26, maxHp: 60 },
+    deck: run.deck,
+    enemyIds: ['hollow_king'],
+    relics: run.relics,
+    rng: run.rng,
+  });
+  combat.start();
+  combat.player.energy = 3;
+  combat.player.block = 12;
+  combat.player.statuses = { strength: 3, weak: 1 };
+  combat.player.hand = ['ember_strike', 'flurry', 'guard', 'bulwark', 'war_cry'].map((id) => makeCard(id, run.rng));
+  combat.player.drawPile = Array.from({ length: 7 }, () => makeCard('guard', run.rng));
+  combat.player.discardPile = Array.from({ length: 6 }, () => makeCard('insight', run.rng));
+  const king = combat.enemies[0];
+  king.hp = 44;
+  king.block = 10;
+  king.phase = 1;
+  king.cursor = 0;
+  king.plan = ['oblivion'];
+  king.statuses = { strength: 3, vulnerable: 1 };
+  combat.lines = [
+    'The Hollow King sheds his calm — FURY.',
+    '— Your turn 9 —',
+    'You play Flurry.',
+    'The Hollow King takes 12 damage.',
+    'Void Shield absorbs part of the blow.',
+    'Your Block holds the throne’s edge.',
+  ];
+  return {
+    html: UI.battleHtml(run, combat, { muted: false }),
+    after(root) {
+      const foe = root.querySelector('.foe-boss');
+      const fill = foe?.querySelector('.foe-hpfill');
+      if (fill) fill.style.width = `${(king.hp / king.maxHp) * 100}%`;
+      const plate = root.querySelector('.plate-hpfill');
+      if (plate) plate.style.width = `${(combat.player.hp / combat.player.maxHp) * 100}%`;
+    },
+  };
+}
+
 function rewardShot() {
   const run = demoRun(33, 2, 46, ['ember_heart'], DECK);
   run.turnCount = 21;
@@ -95,6 +140,7 @@ function victoryShot() {
 const SHOTS = {
   title: () => ({ html: UI.titleHtml() }),
   battle: battleShot,
+  boss: bossShot,
   reward: rewardShot,
   victory: victoryShot,
   defeat: () => {

@@ -96,30 +96,55 @@ button { font-family: inherit; color: inherit; cursor: pointer; border: 0; backg
 
 /* ---------------------------------------------------------------- foes */
 .foe-zone {
-  position: absolute; top: 74px; left: 40px; right: 320px; height: 300px;
-  display: flex; justify-content: center; align-items: flex-start; gap: 34px; z-index: 10;
+  position: absolute; top: 70px; left: 40px; right: 320px; height: 324px;
+  display: flex; justify-content: center; align-items: flex-start; gap: 30px; z-index: 10;
 }
 .foe-zone::before {
   content: ''; position: absolute; inset: -26px -46px; pointer-events: none;
   background: radial-gradient(ellipse at 50% 44%, rgba(7, 5, 11, 0.62), rgba(7, 5, 11, 0) 72%);
 }
-.foe { width: 250px; position: relative; z-index: 1; transition: opacity 0.4s; }
-.foe-zone[data-count="3"] .foe { width: 205px; }
+.foe { width: 300px; position: relative; z-index: 1; transition: opacity 0.4s; }
+.foe-zone[data-count="3"] .foe { width: 232px; }
 .foe-dead { opacity: 0; pointer-events: none; }
-.foe-top { display: flex; align-items: center; gap: 8px; }
-.foe-art { position: relative; width: 132px; height: 118px; flex: none; }
-.foe-art .aura { position: absolute; inset: -18px; width: calc(100% + 36px); height: calc(100% + 36px); }
-.foe-art .mon { position: relative; width: 100%; height: 100%; filter: drop-shadow(0 0 9px rgba(255, 140, 70, 0.4)) drop-shadow(0 12px 14px rgba(0, 0, 0, 0.7)); }
+.foe-top { display: flex; align-items: center; gap: 14px; }
+.foe-art { position: relative; width: 182px; height: 164px; flex: none; }
+.foe-art::before {
+  content: ''; position: absolute; left: -6%; right: -6%; bottom: -8px; height: 42%;
+  background: radial-gradient(ellipse at 50% 100%, rgba(255, 140, 60, 0.32), rgba(255, 120, 40, 0) 70%);
+  z-index: 0; pointer-events: none;
+}
+.foe-art::after {
+  content: ''; position: absolute; left: 6%; right: 6%; bottom: -10px; height: 26px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0) 72%);
+  z-index: 1; pointer-events: none;
+}
+.foe-art .aura { position: absolute; inset: -22px; width: calc(100% + 44px); height: calc(100% + 44px); z-index: 0; }
+.foe-art .mon {
+  position: relative; z-index: 2; width: 100%; height: 100%;
+  filter: brightness(1.34) saturate(1.18) drop-shadow(0 0 11px rgba(255, 150, 75, 0.55)) drop-shadow(0 16px 16px rgba(0, 0, 0, 0.75));
+}
+.foe-zone[data-count="3"] .foe-art { width: 146px; height: 132px; }
+/* the boss fills the frame: a much larger body, a hotter rim and a heavier shadow */
+.foe-boss { width: 560px !important; }
+.foe-boss .foe-art { width: 352px; height: 252px; }
+.foe-boss .foe-art::before { background: radial-gradient(ellipse at 50% 100%, rgba(255, 80, 45, 0.45), rgba(255, 60, 30, 0) 72%); }
+.foe-boss .mon {
+  filter: brightness(1.36) saturate(1.25) drop-shadow(0 0 20px rgba(255, 85, 55, 0.7)) drop-shadow(0 20px 22px rgba(0, 0, 0, 0.82));
+}
+.foe-boss .foe-name { font-size: 27px; letter-spacing: 0.03em; }
+.foe-boss .foe-title { font-size: 12px; }
+.foe-boss .foe-hpbar { height: 24px; }
+.foe-boss .foe-hptext { font-size: 13px; }
 .foe-meta { flex: 1; min-width: 0; }
-.foe-name { font-family: var(--serif); font-size: 16px; color: #ffe6c2; line-height: 1.1; text-shadow: 0 1px 2px #000; }
+.foe-name { font-family: var(--serif); font-size: 18px; color: #ffe6c2; line-height: 1.08; text-shadow: 0 1px 2px #000, 0 0 12px rgba(255, 160, 80, 0.25); }
 .foe-title { font-size: 10px; color: var(--muted); letter-spacing: 0.04em; margin-top: 2px; }
 .foe-tier {
   display: inline-block; margin-top: 5px; font-size: 9px; letter-spacing: 0.16em; font-weight: 700;
   padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.15); color: #cfc2b5;
 }
-.tier-elite { color: #ffb35c; border-color: rgba(255, 160, 70, 0.5); background: rgba(120, 50, 10, 0.35); }
-.tier-boss { color: #ff7a6a; border-color: rgba(255, 90, 70, 0.6); background: rgba(120, 20, 20, 0.4); }
-.tier-minion { color: #b9a0d0; border-color: rgba(160, 130, 200, 0.4); }
+.foe-tier.tier-elite { color: #ffb35c; border-color: rgba(255, 160, 70, 0.5); background: rgba(120, 50, 10, 0.35); }
+.foe-tier.tier-boss { color: #ff7a6a; border-color: rgba(255, 90, 70, 0.6); background: rgba(120, 20, 20, 0.4); }
+.foe-tier.tier-minion { color: #b9a0d0; border-color: rgba(160, 130, 200, 0.4); }
 .foe-hpbar {
   position: relative; height: 16px; margin-top: 6px; border-radius: 8px; overflow: hidden;
   background: #1d1018; border: 1px solid rgba(255, 120, 100, 0.35);
