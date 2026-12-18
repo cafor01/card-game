@@ -67,7 +67,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 - `game/src/main.js` — boot, the screen router and the battle action flow.
 - `game/src/combat.js` — the turn engine: energy, draws, Block, statuses, enemy AI, phases.
 - `game/src/cards.js` — the 28-card pool, rarity and type tables, rewards.
-- `game/src/enemies.js` — the nine foes and their move patterns.
+- `game/src/enemies.js` — the ten foes (eight guardians plus two summoned minions) and their moves.
 - `game/src/relics.js` — the eight relic hooks.
 - `game/src/run.js` — the run, the five floors, routes, sanctum and card helpers.
 - `game/src/ui.js` — every screen as markup.
