@@ -1,0 +1,8 @@
+out/
+out2/
+_playtest/
+_ptprof/
+_ptprof2/
+node_modules/
+*.log
+.DS_Store
